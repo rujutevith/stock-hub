@@ -40,12 +40,12 @@ const Dashboard = ({ setIsAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
-      {/* Sidebar */}
+    <div className="h-screen flex overflow-hidden bg-gray-100">
+      {/* Sidebar - Fixed */}
       <div 
         className={`${
           isSidebarOpen ? 'w-64' : 'w-20'
-        } bg-black transition-all duration-300 flex flex-col shadow-2xl relative`}
+        } bg-black transition-all duration-300 flex flex-col shadow-2xl flex-shrink-0 h-full`}
         style={{ boxShadow: '5px 0 20px rgba(0,0,0,0.3)' }}
       >
         {/* Logo Section */}
@@ -82,7 +82,7 @@ const Dashboard = ({ setIsAuthenticated }) => {
         </div>
 
         {/* Navigation Menu */}
-        <nav className="flex-1 p-4 overflow-y-auto mt-4">
+        <nav className="flex-1 p-4 overflow-y-auto">
           <ul className="space-y-2">
             {menuItems.map((item) => (
               <li key={item.path}>
@@ -114,14 +114,30 @@ const Dashboard = ({ setIsAuthenticated }) => {
           </ul>
         </nav>
 
-        {/* Decorative Element */}
-        <div className="absolute bottom-20 left-0 right-0 h-32 bg-gradient-to-t from-sky-500/5 to-transparent pointer-events-none"></div>
+        {/* Logout Button */}
+        <div className="p-4 border-t border-gray-800">
+          <button
+            onClick={handleLogout}
+            className={`
+              w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 group
+              text-gray-300 hover:bg-red-600 hover:text-white
+            `}
+          >
+            <span className="text-xl">🚪</span>
+            {isSidebarOpen && <span className="font-medium">Logout</span>}
+            {!isSidebarOpen && (
+              <div className="absolute left-full ml-2 px-2 py-1 bg-red-600 text-white text-sm rounded opacity-0 group-hover:opacity-100 transition pointer-events-none whitespace-nowrap z-50">
+                Logout
+              </div>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top Header */}
-        <header className="bg-white shadow-sm px-6 py-4 border-b border-gray-200">
+      {/* Main Content Area - Scrollable */}
+      <div className="flex-1 flex flex-col h-full overflow-hidden">
+        {/* Top Header - Fixed */}
+        <header className="bg-white shadow-sm px-6 py-4 border-b border-gray-200 flex-shrink-0">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-bold text-gray-800">
@@ -158,60 +174,59 @@ const Dashboard = ({ setIsAuthenticated }) => {
                 
                 {/* Settings Dropdown Menu */}
                 {showSettings && (
-                  <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 z-50">
-                    <div className="p-4 border-b border-gray-200">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-sky-400 to-blue-600 rounded-full flex items-center justify-center shadow-md">
-                          <span className="text-white text-sm font-bold">
-                            {username?.charAt(0).toUpperCase()}
-                          </span>
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium text-gray-800">{username}</p>
-                          <p className="text-xs text-gray-500">Store Manager</p>
+                  <>
+                    <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 z-50">
+                      <div className="p-4 border-b border-gray-200">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-10 h-10 bg-gradient-to-br from-sky-400 to-blue-600 rounded-full flex items-center justify-center shadow-md">
+                            <span className="text-white text-sm font-bold">
+                              {username?.charAt(0).toUpperCase()}
+                            </span>
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-gray-800">{username}</p>
+                            <p className="text-xs text-gray-500">Store Manager</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    
-                    <div className="p-2">
-                      <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition flex items-center space-x-3">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                        </svg>
-                        <span>My Profile</span>
-                      </button>
                       
-                      <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition flex items-center space-x-3">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                        </svg>
-                        <span>Change Password</span>
-                      </button>
+                      <div className="p-2">
+                        <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition flex items-center space-x-3">
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                          </svg>
+                          <span>My Profile</span>
+                        </button>
+                        
+                        <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition flex items-center space-x-3">
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                          </svg>
+                          <span>Change Password</span>
+                        </button>
+                      </div>
                       
-                      <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition flex items-center space-x-3">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                        <span>Privacy Settings</span>
-                      </button>
+                      <div className="p-2 border-t border-gray-200">
+                        <button
+                          onClick={handleLogout}
+                          className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition flex items-center space-x-3"
+                        >
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                          </svg>
+                          <span>Logout</span>
+                        </button>
+                      </div>
                     </div>
-                    
-                    <div className="p-2 border-t border-gray-200">
-                      <button
-                        onClick={handleLogout}
-                        className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition flex items-center space-x-3"
-                      >
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                        </svg>
-                        <span>Logout</span>
-                      </button>
-                    </div>
-                  </div>
+                    <div 
+                      className="fixed inset-0 z-40"
+                      onClick={() => setShowSettings(false)}
+                    ></div>
+                  </>
                 )}
               </div>
               
-              {/* User Avatar (Top Right) */}
+              {/* User Avatar */}
               <div className="flex items-center space-x-3 cursor-pointer" onClick={() => setShowSettings(!showSettings)}>
                 <div className="w-8 h-8 bg-gradient-to-br from-sky-400 to-blue-600 rounded-full flex items-center justify-center shadow-md">
                   <span className="text-white text-sm font-bold">
@@ -227,27 +242,19 @@ const Dashboard = ({ setIsAuthenticated }) => {
           </div>
         </header>
 
-        {/* Page Content */}
+        {/* Scrollable Page Content */}
         <main className="flex-1 overflow-y-auto p-6 bg-gray-50">
           <Outlet />
         </main>
 
         {/* Footer */}
-        <footer className="bg-white border-t border-gray-200 px-6 py-3">
+        <footer className="bg-white border-t border-gray-200 px-6 py-3 flex-shrink-0">
           <div className="flex justify-between items-center text-sm text-gray-600">
             <p>&copy; 2026 StockHub SMS. All rights reserved.</p>
             <p>Version 1.0.0</p>
           </div>
         </footer>
       </div>
-
-      {/* Click outside to close settings dropdown */}
-      {showSettings && (
-        <div 
-          className="fixed inset-0 z-40"
-          onClick={() => setShowSettings(false)}
-        ></div>
-      )}
     </div>
   );
 };
